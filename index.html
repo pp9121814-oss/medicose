@@ -1,0 +1,607 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shree Medical | Pharmacy & Wellness</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --green: #008f5b;
+  --deep: #005b3b;
+  --ink: #0b1729;
+  --muted: #607080;
+  --shadow: 0 12px 32px #123c3015;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: #f7fbfa;
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+}
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; }
+
+.topbar {
+  min-height: 76px;
+  background: #ffffffed;
+  border-bottom: 1px solid #dce8e7;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 5%;
+  gap: 22px;
+}
+.brand { display: flex; align-items: center; gap: 13px; }
+.brand-mark {
+  width: 58px; height: 58px;
+  display: grid; place-items: center;
+  color: white;
+  background: linear-gradient(145deg,#00c889,#006343);
+  border-radius: 17px 17px 23px 17px;
+  box-shadow: 0 8px 20px #00a66b35;
+  font-size: 32px;
+}
+.brand-name {
+  font: 800 27px Manrope;
+  letter-spacing: -1px;
+}
+.brand-sub { font-size: 13px; color: #31455a; }
+.top-meta { display: flex; align-items: center; gap: 20px; font-size: 14px; }
+.open-pill {
+  background: linear-gradient(120deg,#00a66a,#005f40);
+  color: white; border-radius: 30px; padding: 12px 18px;
+}
+
+.nav {
+  min-height: 62px;
+  display: flex; align-items: center; justify-content: center;
+  flex-wrap: wrap; gap: 30px;
+  background: #ffffffed;
+  border-bottom: 1px solid #dce8e7;
+  position: sticky; top: 0; z-index: 20;
+  backdrop-filter: blur(14px);
+}
+.nav a { font-weight: 600; font-size: 14px; padding: 18px 0; }
+.nav a:hover { color: var(--green); }
+.nav-cta {
+  background: linear-gradient(120deg,#00a66a,#005f40);
+  color: white !important;
+  border-radius: 28px;
+  padding: 12px 22px !important;
+}
+
+.hero {
+  min-height: 440px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(100deg,#f0fffa,#e3f8f1 48%,#bcebdc);
+  display: flex; align-items: center;
+}
+.hero-photo {
+  position: absolute; right: 0; top: 0;
+  width: 57%; height: 100%;
+  background:
+    linear-gradient(90deg,#e7f9f2 0%,transparent 35%),
+    url('https://images.unsplash.com/photo-1576602976047-174e57a47881?auto=format&fit=crop&w=1400&q=85');
+  background-size: cover;
+  background-position: center;
+  clip-path: ellipse(91% 105% at 80% 50%);
+}
+.hero-inner {
+  width: 89%; max-width: 1380px;
+  margin: auto; position: relative; z-index: 2;
+  padding: 40px 0;
+}
+.hero-copy { max-width: 590px; animation: rise .8s both; }
+.eyebrow {
+  display: inline-block;
+  border: 1px solid #70d7b4;
+  border-radius: 24px;
+  padding: 8px 16px;
+  background: #f4fffbca;
+  color: #063f2c;
+  font-size: 13px; font-weight: 700;
+}
+.hero h1 {
+  font: 800 clamp(39px,4vw,53px)/1.08 Manrope;
+  letter-spacing: -2px;
+  margin: 18px 0 10px;
+  max-width: 520px;
+}
+.hero p {
+  font-size: 18px; line-height: 1.45;
+  margin: 0; max-width: 510px;
+}
+.actions { display: flex; gap: 15px; margin-top: 22px; flex-wrap: wrap; }
+.btn {
+  border: 0; border-radius: 30px;
+  padding: 14px 23px;
+  font-weight: 700; cursor: pointer;
+  transition: .25s;
+  display: inline-flex; align-items: center; gap: 12px;
+}
+.btn-primary {
+  background: linear-gradient(110deg,#00a96c,#005b3b);
+  color: white;
+  box-shadow: 0 9px 20px #008f5b35;
+}
+.btn-outline {
+  background: #ffffffa8;
+  border: 1px solid var(--green);
+  color: var(--deep);
+}
+.btn:hover { transform: translateY(-3px); box-shadow: 0 12px 22px #006b4a30; }
+
+.trust-row {
+  display: flex; gap: 25px;
+  margin-top: 28px; flex-wrap: wrap;
+}
+.trust { font-size: 13px; font-weight: 600; line-height: 1.3; }
+
+.quick-links {
+  width: 91%; max-width: 1380px;
+  margin: -1px auto 16px;
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 18px; position: relative; z-index: 4;
+}
+.quick {
+  min-height: 90px;
+  border: 1px solid #d9e7e5;
+  background: white; border-radius: 20px;
+  box-shadow: 0 8px 20px #153b3017;
+  display: flex; align-items: center; gap: 14px;
+  padding: 17px 20px;
+  transition: .3s;
+}
+.quick:hover { transform: translateY(-5px); }
+.quick strong { font: 700 15px/1.35 Manrope; }
+.quick.highlight {
+  background: linear-gradient(115deg,#00a66a,#005b3b);
+  color: white;
+}
+
+.content { width: 91%; max-width: 1380px; margin: 28px auto; }
+.search-layout {
+  display: grid;
+  grid-template-columns: 2.1fr .9fr;
+  gap: 28px;
+}
+.search-card, .promo-card {
+  border: 1px solid #d9eeea;
+  background: white; border-radius: 22px;
+  box-shadow: var(--shadow);
+  padding: 24px 27px;
+}
+.section-title { font: 800 22px Manrope; margin: 0 0 18px; }
+.searchbar {
+  display: flex;
+  border: 1px solid #bcd6d3;
+  border-radius: 30px; overflow: hidden;
+}
+.searchbar input {
+  border: 0; outline: 0;
+  flex: 1; min-width: 0;
+  padding: 15px 20px;
+}
+.searchbar button {
+  border: 0;
+  background: linear-gradient(120deg,#00a66a,#005b3b);
+  color: white; padding: 0 30px;
+  font-weight: 700; cursor: pointer;
+}
+.popular {
+  display: flex; gap: 10px;
+  align-items: center; flex-wrap: wrap;
+  margin-top: 14px; font-size: 13px;
+}
+.tag {
+  border: 1px solid #cfe2df;
+  background: #f7fbfa;
+  padding: 8px 14px;
+  border-radius: 25px;
+  cursor: pointer;
+}
+.tag:hover { background: #e2f8ef; }
+
+.promo-card {
+  background: linear-gradient(120deg,#dff8f0,#b8efd9);
+  display: flex; align-items: center;
+  gap: 12px; overflow: hidden;
+}
+.promo-card img {
+  width: 43%; height: 130px;
+  object-fit: cover; border-radius: 14px;
+}
+.promo-card h3 { font: 800 19px Manrope; margin: 0 0 7px; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  margin: 20px 0 40px;
+  padding: 20px 12px;
+  background: white;
+  border: 1px solid #e2eeeb;
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+}
+.stat { text-align: center; border-right: 1px solid #d6e4e1; }
+.stat:last-child { border: 0; }
+.stat b { font: 800 21px Manrope; display: block; }
+.stat span { font-size: 13px; color: #526272; }
+
+.section { padding: 58px 0; scroll-margin-top: 80px; }
+.section-head { text-align: center; margin-bottom: 28px; }
+.section-head small {
+  color: var(--green); font-weight: 800;
+  text-transform: uppercase; letter-spacing: 1.8px;
+}
+.section-head h2 { font: 800 32px Manrope; margin: 8px 0; }
+.section-head p { color: var(--muted); }
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+}
+.detail-card {
+  background: white;
+  border: 1px solid #dfebe8;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+  transition: .3s;
+}
+.detail-card:hover { transform: translateY(-4px); }
+.detail-icon {
+  width: 48px; height: 48px;
+  border-radius: 15px;
+  background: #e1f8ef;
+  color: #00724b;
+  display: grid; place-items: center;
+  font-size: 23px;
+}
+.detail-card h3 { font: 700 18px Manrope; margin: 16px 0 12px; }
+.detail-card p { color: #566778; line-height: 1.6; font-size: 14px; }
+
+.stock-wrap {
+  background: #effaf6;
+  border: 1px solid #d9eee6;
+  border-radius: 24px; padding: 25px;
+}
+.stock-top {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  gap: 15px; margin-bottom: 16px;
+}
+.stock-top h3 { font: 800 22px Manrope; margin: 0; }
+.updated { font-size: 12px; color: #61766d; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; }
+.filter {
+  border: 1px solid #c9e2d8;
+  background: white; border-radius: 20px;
+  padding: 8px 14px; cursor: pointer;
+}
+.filter.selected { background: #006a46; color: white; }
+.table-wrap {
+  overflow: auto; background: white;
+  border-radius: 16px; border: 1px solid #e1ece8;
+}
+.stock-table { width: 100%; border-collapse: collapse; min-width: 600px; }
+.stock-table th, .stock-table td {
+  text-align: left; padding: 15px 18px;
+  border-bottom: 1px solid #edf2f0; font-size: 14px;
+}
+.stock-table th { background: #f7fbf9; color: #52665d; }
+.status {
+  display: inline-block; border-radius: 20px;
+  padding: 6px 10px; font-size: 12px; font-weight: 700;
+}
+.available { background: #e1f8eb; color: #087344; }
+.low { background: #fff3d9; color: #94600b; }
+.out { background: #ffebeb; color: #b83232; }
+
+.pricing-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 22px; }
+.price-card, .notice {
+  background: white; border: 1px solid #deebe7;
+  border-radius: 20px; padding: 25px;
+}
+.price-list {
+  display: flex; justify-content: space-between;
+  padding: 13px 0; border-bottom: 1px solid #edf2ef;
+  font-size: 14px;
+}
+.notice { background: #e7f8f0; line-height: 1.6; }
+
+.contact {
+  background: linear-gradient(120deg,#006c49,#003f30);
+  color: white; border-radius: 26px;
+  padding: 38px; display: flex;
+  align-items: center; justify-content: space-between;
+  gap: 25px;
+}
+.contact h2 { font: 800 28px Manrope; margin: 0 0 8px; }
+.contact p { color: #d7f2e7; }
+.contact .btn { background: white; color: #005c3d; }
+.footer { padding: 30px 5%; text-align: center; color: #72827e; font-size: 13px; }
+
+.reveal {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.visible { opacity: 1; transform: none; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media(max-width:900px) {
+  .top-meta { display: none; }
+  .quick-links { grid-template-columns: repeat(2,1fr); }
+  .search-layout { grid-template-columns: 1fr; }
+  .details-grid { grid-template-columns: repeat(2,1fr); }
+}
+@media(max-width:650px) {
+  .topbar { padding: 10px 18px; }
+  .nav { justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; padding: 0 15px; gap: 22px; }
+  .nav a { white-space: nowrap; }
+  .hero { min-height: 580px; align-items: flex-start; }
+  .hero-photo { top: auto; bottom: 0; width: 100%; height: 48%; }
+  .hero-inner { width: 88%; padding-top: 32px; }
+  .hero h1 { font-size: 39px; }
+  .quick-links { width: 90%; gap: 10px; }
+  .quick { padding: 12px; min-height: 80px; }
+  .quick strong { font-size: 12px; }
+  .content { width: 90%; }
+  .stats { grid-template-columns: repeat(2,1fr); gap: 18px; }
+  .stat { border: 0; }
+  .details-grid, .pricing-grid { grid-template-columns: 1fr; }
+  .section { padding: 38px 0; }
+  .contact { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+
+<body>
+<header class="topbar">
+  <a class="brand" href="#home">
+    <span class="brand-mark">✚</span>
+    <span>
+      <span class="brand-name">Shree Medical</span><br>
+      <span class="brand-sub">Pharmacy & Wellness</span>
+    </span>
+  </a>
+  <div class="top-meta">
+    <span>⌖ Hazratganj, Lucknow, UP</span>
+    <span>☎ +91 98372 44567</span>
+    <span class="open-pill">24×7 Open</span>
+  </div>
+</header>
+
+<nav class="nav">
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#licence">Licence & Details</a>
+  <a href="#pharmacist">Pharmacist</a>
+  <a href="#stock">Stock Availability</a>
+  <a href="#pricing">Hospital Pricing</a>
+  <a href="#contact">Contact</a>
+  <a class="nav-cta" href="#stock">Search Medicine</a>
+</nav>
+
+<main id="home">
+<section class="hero">
+  <div class="hero-photo"></div>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow">Licensed · Verified · Transparent</span>
+      <h1>Your Trusted Neighbourhood Pharmacy</h1>
+      <p>Genuine Medicines · Qualified Pharmacist · Transparent Stock Information</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#stock">Check Medicine Availability →</a>
+        <a class="btn btn-outline" href="#licence">View Licence Details</a>
+      </div>
+      <div class="trust-row">
+        <div class="trust">✓ Licensed Pharmacy</div>
+        <div class="trust">♙ Registered Pharmacist</div>
+        <div class="trust">▣ Weekly Stock Update</div>
+        <div class="trust">▦ Scan QR for Details</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="quick-links">
+  <a class="quick" href="#licence"><strong>▤<br>Drug Licence & Pharmacy Details</strong> →</a>
+  <a class="quick" href="#pharmacist"><strong>♙<br>Registered Pharmacist</strong> →</a>
+  <a class="quick highlight" href="#stock"><strong>▣<br>Medicine Stock Availability</strong> →</a>
+  <a class="quick" href="#pricing"><strong>▥<br>Hospital / Inpatient Pricing</strong> →</a>
+</div>
+
+<div class="content">
+  <div class="search-layout reveal">
+    <section class="search-card">
+      <h2 class="section-title">✚ Search Medicine & Check Availability</h2>
+      <div class="searchbar">
+        <input id="searchInput" placeholder="Type medicine name (e.g. Paracetamol)">
+        <button id="searchBtn">Search</button>
+      </div>
+      <div class="popular">
+        <b>Popular Searches:</b>
+        <button class="tag">Paracetamol</button>
+        <button class="tag">Cetirizine</button>
+        <button class="tag">Azithromycin</button>
+        <button class="tag">Vitamin D3</button>
+        <button class="tag">ORS</button>
+      </div>
+    </section>
+    <aside class="promo-card">
+      <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=600&q=85" alt="Medicine">
+      <div><h3>Live Stock Status</h3><p>Check availability of your required medicines.</p></div>
+    </aside>
+  </div>
+
+  <div class="stats reveal">
+    <div class="stat"><b>5,000+</b><span>Medicines Available</span></div>
+    <div class="stat"><b>10,000+</b><span>Happy Customers</span></div>
+    <div class="stat"><b>Weekly</b><span>Stock Updates</span></div>
+    <div class="stat"><b>24×7</b><span>Service & Support</span></div>
+  </div>
+
+  <section class="section reveal" id="about">
+    <div class="section-head">
+      <small>Know your pharmacy</small>
+      <h2>Care You Can Trust</h2>
+      <p>Clear information, responsible dispensing and transparent stock updates.</p>
+    </div>
+    <div class="details-grid">
+      <article class="detail-card"><div class="detail-icon">✚</div><h3>Genuine Medicines</h3><p>Medicine details and availability are presented clearly.</p></article>
+      <article class="detail-card"><div class="detail-icon">✓</div><h3>Transparent Information</h3><p>View pharmacy licence information and pharmacist details.</p></article>
+      <article class="detail-card"><div class="detail-icon">⌁</div><h3>Easy Stock Search</h3><p>Search the demo inventory and check listed stock status.</p></article>
+    </div>
+  </section>
+
+  <section class="section reveal" id="licence">
+    <div class="section-head"><small>Verified information</small><h2>Drug Licence & Pharmacy Details</h2><p>Sample information for this demo website.</p></div>
+    <div class="details-grid">
+      <article class="detail-card"><div class="detail-icon">▤</div><h3>Pharmacy Registration</h3><p><b>Pharmacy:</b> Shree Medical</p><p><b>Drug Licence No.:</b> UP-LKO-DEMO-2026</p><p><b>Licence Holder:</b> Demo Licence Holder</p></article>
+      <article class="detail-card"><div class="detail-icon">⌖</div><h3>Licensed Premises</h3><p><b>Address:</b> Hazratganj, Lucknow, UP</p><p><b>Business hours:</b> 24×7 (demo)</p><p><b>Contact:</b> +91 98372 44567</p></article>
+      <article class="detail-card" id="pharmacist"><div class="detail-icon">♙</div><h3>Registered Pharmacist</h3><p><b>Name:</b> Demo Pharmacist</p><p><b>Registration:</b> UP-PC-DEMO-0000</p><p><b>Qualification:</b> Sample</p></article>
+    </div>
+  </section>
+
+  <section class="section reveal" id="stock">
+    <div class="section-head"><small>Inventory snapshot</small><h2>Medicine Stock Availability</h2><p>Search the sample inventory below. Statuses are demo data.</p></div>
+    <div class="stock-wrap">
+      <div class="stock-top">
+        <div><h3>Available Medicines</h3><span class="updated">Last demo update: <span id="updatedAt"></span></span></div>
+        <div class="filters">
+          <button class="filter selected" data-filter="all">All</button>
+          <button class="filter" data-filter="available">Available</button>
+          <button class="filter" data-filter="low">Low Stock</button>
+          <button class="filter" data-filter="out">Out of Stock</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="stock-table">
+          <thead><tr><th>Medicine name</th><th>Category</th><th>Pack</th><th>Stock</th><th>Status</th></tr></thead>
+          <tbody id="stockBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal" id="pricing">
+    <div class="section-head"><small>Institutional reference</small><h2>Hospital / Inpatient Pricing</h2><p>Illustrative sample prices only.</p></div>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <h3>Sample Pricing List</h3>
+        <div class="price-list"><span>Paracetamol 500 mg</span><b>₹20</b></div>
+        <div class="price-list"><span>Cetirizine 10 mg</span><b>₹18</b></div>
+        <div class="price-list"><span>ORS sachet</span><b>₹22</b></div>
+        <div class="price-list"><span>Vitamin D3</span><b>₹45</b></div>
+      </div>
+      <div class="notice"><b>Pricing note</b><br>PTR / PTC and product details shown here are sample placeholders. Confirm actual prices with the pharmacy. This demo is not medical advice.</div>
+    </div>
+  </section>
+
+  <section class="section reveal" id="contact">
+    <div class="contact">
+      <div><h2>Need help finding a medicine?</h2><p>Contact the pharmacy to confirm current availability.</p></div>
+      <a class="btn" href="tel:+919837244567">☎ Call Pharmacy</a>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="footer">© 2026 Shree Medical · Demo pharmacy website · Made with care by WEBLYFT</footer>
+
+<script>
+const medicines = [
+  {name:"Paracetamol 500 mg",category:"Pain relief",pack:"10 tablets",qty:42,status:"available"},
+  {name:"Cetirizine 10 mg",category:"Allergy care",pack:"10 tablets",qty:8,status:"low"},
+  {name:"Azithromycin 500 mg",category:"Antibiotic",pack:"3 tablets",qty:0,status:"out"},
+  {name:"Vitamin D3",category:"Supplement",pack:"4 capsules",qty:26,status:"available"},
+  {name:"ORS",category:"Rehydration",pack:"1 sachet",qty:14,status:"available"},
+  {name:"Pantoprazole 40 mg",category:"Gastro care",pack:"10 tablets",qty:4,status:"low"},
+  {name:"Amoxicillin 500 mg",category:"Antibiotic",pack:"10 capsules",qty:0,status:"out"},
+  {name:"Cough Syrup",category:"Cough care",pack:"100 ml",qty:17,status:"available"}
+];
+
+let activeFilter = "all";
+const body = document.getElementById("stockBody");
+const search = document.getElementById("searchInput");
+
+function render() {
+  const q = search.value.trim().toLowerCase();
+  const rows = medicines.filter(m =>
+    (activeFilter === "all" || m.status === activeFilter) &&
+    (!q || m.name.toLowerCase().includes(q) || m.category.toLowerCase().includes(q))
+  );
+
+  body.innerHTML = rows.length ? rows.map(m => `
+    <tr>
+      <td><b>${m.name}</b></td>
+      <td>${m.category}</td>
+      <td>${m.pack}</td>
+      <td>${m.qty}</td>
+      <td><span class="status ${m.status}">
+        ${m.status === "available" ? "Available" : m.status === "low" ? "Low stock" : "Out of stock"}
+      </span></td>
+    </tr>
+  `).join("") : `<tr><td colspan="5">No matching medicine found.</td></tr>`;
+}
+
+document.querySelectorAll(".filter").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".filter").forEach(b => b.classList.remove("selected"));
+    button.classList.add("selected");
+    activeFilter = button.dataset.filter;
+    render();
+  });
+});
+
+document.getElementById("searchBtn").addEventListener("click", () => {
+  activeFilter = "all";
+  document.querySelectorAll(".filter").forEach(b =>
+    b.classList.toggle("selected", b.dataset.filter === "all")
+  );
+  render();
+  document.getElementById("stock").scrollIntoView({behavior:"smooth"});
+});
+
+search.addEventListener("keydown", e => {
+  if (e.key === "Enter") document.getElementById("searchBtn").click();
+});
+
+document.querySelectorAll(".tag").forEach(button => {
+  button.addEventListener("click", () => {
+    search.value = button.textContent;
+    document.getElementById("searchBtn").click();
+  });
+});
+
+document.getElementById("updatedAt").textContent =
+  new Date().toLocaleDateString("en-IN", {
+    day:"2-digit", month:"short", year:"numeric"
+  });
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+render();
+</script>
+</body>
+</html>
