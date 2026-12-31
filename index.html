@@ -857,13 +857,31 @@ function applyCms(c){
  put("siteContactTitle",val("contact_title"));put("siteContactText",val("contact_text"));put("siteFooter",val("footer_text"));
  if(c.primary_color)document.documentElement.style.setProperty("--green",c.primary_color);
  if(c.deep_color)document.documentElement.style.setProperty("--deep",c.deep_color);
+ // Override original hard-coded green UI elements using the selected theme.
+ let themeStyle=document.getElementById("shreeDynamicTheme");
+ if(!themeStyle){themeStyle=document.createElement("style");themeStyle.id="shreeDynamicTheme";document.head.appendChild(themeStyle);}
+ const primary=c.primary_color||"#008f5b", deep=c.deep_color||"#005b3b";
+ themeStyle.textContent=`
+  .brand-mark,.open-pill,.nav-cta,.quick.highlight,.btn-primary,.admin-btn:not(.secondary),.filter.selected {
+    background:linear-gradient(115deg,${primary},${deep}) !important;
+  }
+  .nav a:hover,.nav-admin,.btn-outline {border-color:${primary} !important;color:${deep} !important;}
+  .admin-tabs button.active {background:${primary} !important;border-color:${primary} !important;}
+  .admin-kicker {color:${deep} !important;}
+  .brand-mark {box-shadow:0 8px 20px ${primary}35 !important;}
+  .btn-primary {box-shadow:0 9px 20px ${primary}35 !important;}
+ `;
  const hero=document.querySelector(".hero-photo");if(hero&&c.hero_image)hero.style.backgroundImage=`linear-gradient(90deg,#e7f9f2 0%,transparent 35%),url("${c.hero_image.replace(/["\\]/g,"")} ")`;
  const promo=document.querySelector(".promo-card img");if(promo&&c.promo_image)promo.src=c.promo_image;
  const setVisible=(id,show)=>{const el=$(id);if(el)el.style.display=show===false?"none":"";};
  setVisible("about",c.show_about);setVisible("licence",c.show_licence);setVisible("stock",c.show_stock);setVisible("pricing",c.show_pricing);setVisible("contact",c.show_contact);
  if(c.seo_title)document.title=c.seo_title;
  if(c.seo_description){let m=document.querySelector('meta[name="description"]');if(!m){m=document.createElement("meta");m.name="description";document.head.appendChild(m);}m.content=c.seo_description;}
- if(c.favicon_url){let f=document.querySelector('link[rel="icon"]');if(!f){f=document.createElement("link");f.rel="icon";document.head.appendChild(f);}f.href=c.favicon_url;}
+ if(c.favicon_url && c.favicon_url.trim()){
+   let f=document.querySelector('link[rel="icon"]');
+   if(!f){f=document.createElement("link");f.rel="icon";document.head.appendChild(f);}
+   f.href=c.favicon_url.trim();
+ }
 }
 async function loadSiteContent(){
  const {data,error}=await sb.from("shree_site_content").select("content").eq("id",1).maybeSingle();
@@ -875,7 +893,7 @@ $("siteContentForm").addEventListener("submit",async e=>{
  const content=getCmsForm();
  const {error}=await sb.from("shree_site_content").upsert({id:1,content,updated_at:new Date().toISOString()});
  if(error){msg("cmsMessage",error.message,"error");return;}
- applyCms(content);msg("cmsMessage","Website changes saved and published successfully.","ok");
+ applyCms(content);msg("cmsMessage","Website changes saved and published. If the favicon is cached, hard-refresh the page (Ctrl+Shift+R).","ok");
 });
 $("cmsReset").addEventListener("click",()=>setCmsForm(cmsDefaults));
 
