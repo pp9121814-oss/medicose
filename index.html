@@ -404,16 +404,16 @@ button, input { font: inherit; }
 <body>
 <header class="topbar">
   <a class="brand" href="#home">
-    <span class="brand-mark">✚</span>
+    <span class="brand-mark" id="siteLogoMark">✚</span>
     <span>
-      <span class="brand-name">Shree Medical</span><br>
-      <span class="brand-sub">Pharmacy & Wellness</span>
+      <span class="brand-name" id="siteBrandName">Shree Medical</span><br>
+      <span class="brand-sub" id="siteBrandSub">Pharmacy & Wellness</span>
     </span>
   </a>
   <div class="top-meta">
-    <span>⌖ Hazratganj, Lucknow, UP</span>
-    <span>☎ +91 98372 44567</span>
-    <span class="open-pill">24×7 Open</span>
+    <span id="siteTopAddress">⌖ Hazratganj, Lucknow, UP</span>
+    <span id="siteTopPhone">☎ +91 98372 44567</span>
+    <span class="open-pill" id="siteHoursPill">24×7 Open</span>
   </div>
 </header>
 
@@ -434,9 +434,9 @@ button, input { font: inherit; }
   <div class="hero-photo"></div>
   <div class="hero-inner">
     <div class="hero-copy">
-      <span class="eyebrow">Licensed · Verified · Transparent</span>
-      <h1>Your Trusted Neighbourhood Pharmacy</h1>
-      <p>Genuine Medicines · Qualified Pharmacist · Transparent Stock Information</p>
+      <span class="eyebrow" id="siteHeroEyebrow">Licensed · Verified · Transparent</span>
+      <h1 id="siteHeroTitle">Your Trusted Neighbourhood Pharmacy</h1>
+      <p id="siteHeroText">Genuine Medicines · Qualified Pharmacist · Transparent Stock Information</p>
       <div class="actions">
         <a class="btn btn-primary" href="#stock">Check Medicine Availability →</a>
         <a class="btn btn-outline" href="#licence">View Licence Details</a>
@@ -491,8 +491,8 @@ button, input { font: inherit; }
   <section class="section reveal" id="about">
     <div class="section-head">
       <small>Know your pharmacy</small>
-      <h2>Care You Can Trust</h2>
-      <p>Clear information, responsible dispensing and transparent stock updates.</p>
+      <h2 id="siteAboutTitle">Care You Can Trust</h2>
+      <p id="siteAboutText">Clear information, responsible dispensing and transparent stock updates.</p>
     </div>
     <div class="details-grid">
       <article class="detail-card"><div class="detail-icon">✚</div><h3>Genuine Medicines</h3><p>Medicine details and availability are presented clearly.</p></article>
@@ -502,7 +502,7 @@ button, input { font: inherit; }
   </section>
 
   <section class="section reveal" id="licence">
-    <div class="section-head"><small>Verified information</small><h2>Drug Licence & Pharmacy Details</h2><p>Sample information for this demo website.</p></div>
+    <div class="section-head"><small>Verified information</small><h2 id="siteLicenceTitle">Drug Licence & Pharmacy Details</h2><p id="siteLicenceText">Sample information for this demo website.</p></div>
     <div class="details-grid">
       <article class="detail-card"><div class="detail-icon">▤</div><h3>Pharmacy Registration</h3><p><b>Pharmacy:</b> Shree Medical</p><p><b>Drug Licence No.:</b> UP-LKO-DEMO-2026</p><p><b>Licence Holder:</b> Demo Licence Holder</p></article>
       <article class="detail-card"><div class="detail-icon">⌖</div><h3>Licensed Premises</h3><p><b>Address:</b> Hazratganj, Lucknow, UP</p><p><b>Business hours:</b> 24×7 (demo)</p><p><b>Contact:</b> +91 98372 44567</p></article>
@@ -511,7 +511,7 @@ button, input { font: inherit; }
   </section>
 
   <section class="section reveal" id="stock">
-    <div class="section-head"><small>Inventory snapshot</small><h2>Medicine Stock Availability</h2><p>Search the sample inventory below. Statuses are demo data.</p></div>
+    <div class="section-head"><small>Inventory snapshot</small><h2 id="siteStockTitle">Medicine Stock Availability</h2><p id="siteStockText">Search the sample inventory below. Statuses are demo data.</p></div>
     <div class="stock-wrap">
       <div class="stock-top">
         <div><h3>Available Medicines</h3><span class="updated">Last demo update: <span id="updatedAt"></span></span></div>
@@ -532,7 +532,7 @@ button, input { font: inherit; }
   </section>
 
   <section class="section reveal" id="pricing">
-    <div class="section-head"><small>Institutional reference</small><h2>Hospital / Inpatient Pricing</h2><p>Illustrative sample prices only.</p></div>
+    <div class="section-head"><small>Institutional reference</small><h2 id="sitePricingTitle">Hospital / Inpatient Pricing</h2><p id="sitePricingText">Illustrative sample prices only.</p></div>
     <div class="pricing-grid">
       <div class="price-card">
         <h3>Sample Pricing List</h3>
@@ -547,7 +547,7 @@ button, input { font: inherit; }
 
   <section class="section reveal" id="contact">
     <div class="contact">
-      <div><h2>Need help finding a medicine?</h2><p>Contact the pharmacy to confirm current availability.</p></div>
+      <div><h2 id="siteContactTitle">Need help finding a medicine?</h2><p id="siteContactText">Contact the pharmacy to confirm current availability.</p></div>
       <a class="btn" href="tel:+919837244567">☎ Call Pharmacy</a>
     </div>
   </section>
@@ -578,6 +578,7 @@ button, input { font: inherit; }
     <button class="active" data-admin-tab="medicines" type="button">Manage stock</button>
     <button data-admin-tab="pricing" type="button">Hospital pricing</button>
     <button data-admin-tab="profile" type="button">Pharmacy profile</button>
+    <button data-admin-tab="website" type="button">Website editor</button>
    </div>
    <div class="admin-panel active" id="panel-medicines">
     <div class="admin-card"><h3 id="medicineFormTitle">Add medicine</h3>
@@ -615,6 +616,62 @@ button, input { font: inherit; }
     </div>
     <div class="admin-card"><h3>Hospital pricing list</h3><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Medicine</th><th>Manufacturer / Brand</th><th>PTR</th><th>PTC</th><th>Actions</th></tr></thead><tbody id="adminPricingRows"></tbody></table></div></div>
    </div>
+
+   <div class="admin-panel" id="panel-website">
+    <div class="admin-card">
+     <h3>Website editor · Full site controls</h3>
+     <p class="admin-note">Edit the visible website content, branding, theme, images, SEO and section visibility here. Save changes to publish them to the public website.</p>
+     <form id="siteContentForm">
+      <h4>Branding & theme</h4>
+      <div class="admin-grid">
+       <div class="admin-field"><label>Pharmacy / brand name</label><input id="cmsBrandName"></div>
+       <div class="admin-field"><label>Brand subtitle</label><input id="cmsBrandSub"></div>
+       <div class="admin-field"><label>Logo symbol / text</label><input id="cmsLogo"></div>
+       <div class="admin-field"><label>Favicon image URL</label><input id="cmsFavicon" type="url"></div>
+       <div class="admin-field"><label>Primary theme colour</label><input id="cmsPrimary" type="color" value="#008f5b"></div>
+       <div class="admin-field"><label>Dark theme colour</label><input id="cmsDeep" type="color" value="#005b3b"></div>
+       <div class="admin-field"><label>Page title (SEO)</label><input id="cmsSeoTitle"></div>
+       <div class="admin-field"><label>SEO description</label><input id="cmsSeoDescription"></div>
+      </div>
+      <h4>Header & homepage</h4>
+      <div class="admin-grid">
+       <div class="admin-field"><label>Address shown in header</label><input id="cmsAddress"></div>
+       <div class="admin-field"><label>Phone shown in header</label><input id="cmsPhone"></div>
+       <div class="admin-field"><label>Opening-hours badge</label><input id="cmsHours"></div>
+       <div class="admin-field"><label>Hero eyebrow</label><input id="cmsHeroEyebrow"></div>
+       <div class="admin-field"><label>Hero heading</label><input id="cmsHeroTitle"></div>
+       <div class="admin-field"><label>Hero description</label><textarea id="cmsHeroText"></textarea></div>
+       <div class="admin-field"><label>Hero background image URL</label><input id="cmsHeroImage" type="url"></div>
+       <div class="admin-field"><label>Promo image URL</label><input id="cmsPromoImage" type="url"></div>
+      </div>
+      <h4>Website sections</h4>
+      <div class="admin-grid">
+       <div class="admin-field"><label>About section heading</label><input id="cmsAboutTitle"></div>
+       <div class="admin-field"><label>About section description</label><textarea id="cmsAboutText"></textarea></div>
+       <div class="admin-field"><label>Licence section heading</label><input id="cmsLicenceTitle"></div>
+       <div class="admin-field"><label>Licence section description</label><textarea id="cmsLicenceText"></textarea></div>
+       <div class="admin-field"><label>Stock section heading</label><input id="cmsStockTitle"></div>
+       <div class="admin-field"><label>Stock section description</label><textarea id="cmsStockText"></textarea></div>
+       <div class="admin-field"><label>Hospital pricing heading</label><input id="cmsPricingTitle"></div>
+       <div class="admin-field"><label>Hospital pricing description</label><textarea id="cmsPricingText"></textarea></div>
+       <div class="admin-field"><label>Contact heading</label><input id="cmsContactTitle"></div>
+       <div class="admin-field"><label>Contact description</label><textarea id="cmsContactText"></textarea></div>
+       <div class="admin-field"><label>Footer text</label><textarea id="cmsFooter"></textarea></div>
+      </div>
+      <h4>Section visibility</h4>
+      <div class="admin-grid">
+       <label><input id="cmsShowAbout" type="checkbox" checked> Show About section</label>
+       <label><input id="cmsShowLicence" type="checkbox" checked> Show Licence section</label>
+       <label><input id="cmsShowStock" type="checkbox" checked> Show Stock section</label>
+       <label><input id="cmsShowPricing" type="checkbox" checked> Show Hospital Pricing section</label>
+       <label><input id="cmsShowContact" type="checkbox" checked> Show Contact section</label>
+      </div>
+      <div class="admin-actions"><button class="admin-btn" type="submit">Save & publish website</button><button class="admin-btn secondary" id="cmsReset" type="button">Reset editor fields</button></div>
+     </form>
+     <div class="admin-msg" id="cmsMessage"></div>
+    </div>
+   </div>
+
    <div class="admin-panel" id="panel-profile">
     <div class="admin-card"><h3>Pharmacy profile</h3><form id="profileForm"><div class="admin-grid">
      <div class="admin-field"><label>Pharmacy name</label><input id="profileName"></div>
@@ -637,7 +694,7 @@ button, input { font: inherit; }
 
 </main>
 
-<footer class="footer">© 2026 Shree Medical · Demo pharmacy website · Made with care by WEBLYFT</footer>
+<footer class="footer" id="siteFooter">© 2026 Shree Medical · Demo pharmacy website · Made with care by WEBLYFT</footer>
 
 <script>
 const medicines = [
@@ -752,8 +809,76 @@ async function checkAdmin(user) {
  if(!data) throw new Error("This account is not authorised for Shree Medical. Ask the project owner to grant Shree Medical admin access.");
 }
 async function refreshAll(){
- await Promise.all([loadMedicines(),loadPricing(),loadProfile()]);
+ await Promise.all([loadMedicines(),loadPricing(),loadProfile(),loadSiteContent()]);
 }
+
+const cmsFields = {
+ brandName:"brand_name", brandSub:"brand_sub", logo:"logo_text", favicon:"favicon_url",
+ primary:"primary_color", deep:"deep_color", seoTitle:"seo_title", seoDescription:"seo_description",
+ address:"address", phone:"phone", hours:"hours", heroEyebrow:"hero_eyebrow", heroTitle:"hero_title",
+ heroText:"hero_text", heroImage:"hero_image", promoImage:"promo_image", aboutTitle:"about_title",
+ aboutText:"about_text", licenceTitle:"licence_title", licenceText:"licence_text", stockTitle:"stock_title",
+ stockText:"stock_text", pricingTitle:"pricing_title", pricingText:"pricing_text", contactTitle:"contact_title",
+ contactText:"contact_text", footer:"footer_text"
+};
+const cmsDefaults = {
+ brand_name:"Shree Medical",brand_sub:"Pharmacy & Wellness",logo_text:"✚",primary_color:"#008f5b",deep_color:"#005b3b",
+ address:"⌖ Hazratganj, Lucknow, UP",phone:"☎ +91 98372 44567",hours:"24×7 Open",
+ hero_eyebrow:"Licensed · Verified · Transparent",hero_title:"Your Trusted Neighbourhood Pharmacy",
+ hero_text:"Genuine Medicines · Qualified Pharmacist · Transparent Stock Information",
+ about_title:"Care You Can Trust",about_text:"Clear information, responsible dispensing and transparent stock updates.",
+ licence_title:"Drug Licence & Pharmacy Details",licence_text:"Sample information for this demo website.",
+ stock_title:"Medicine Stock Availability",stock_text:"Search the sample inventory below. Statuses are demo data.",
+ pricing_title:"Hospital / Inpatient Pricing",pricing_text:"Illustrative sample prices only.",
+ contact_title:"Need help finding a medicine?",contact_text:"Contact the pharmacy to confirm current availability.",
+ footer_text:"© 2026 Shree Medical · Made with care by WEBLYFT",
+ show_about:true,show_licence:true,show_stock:true,show_pricing:true,show_contact:true
+};
+function setCmsForm(c){
+ Object.entries(cmsFields).forEach(([id,key])=>{const el=$("cms"+id[0].toUpperCase()+id.slice(1));if(el)el.value=c[key]??cmsDefaults[key]??"";});
+ ["about","licence","stock","pricing","contact"].forEach(k=>{const el=$("cmsShow"+k[0].toUpperCase()+k.slice(1));if(el)el.checked=c["show_"+k]!==false;});
+}
+function getCmsForm(){
+ const c={};
+ Object.entries(cmsFields).forEach(([id,key])=>{const el=$("cms"+id[0].toUpperCase()+id.slice(1));if(el)c[key]=el.value.trim();});
+ ["about","licence","stock","pricing","contact"].forEach(k=>{c["show_"+k]=$("cmsShow"+k[0].toUpperCase()+k.slice(1)).checked;});
+ return c;
+}
+function applyCms(c){
+ const val=(k)=>c[k]??cmsDefaults[k]??"";
+ const put=(id,v)=>{const el=$(id);if(el&&v!==undefined&&v!==null)el.textContent=v;};
+ put("siteBrandName",val("brand_name"));put("siteBrandSub",val("brand_sub"));put("siteLogoMark",val("logo_text"));
+ put("siteTopAddress",val("address"));put("siteTopPhone",val("phone"));put("siteHoursPill",val("hours"));
+ put("siteHeroEyebrow",val("hero_eyebrow"));put("siteHeroTitle",val("hero_title"));put("siteHeroText",val("hero_text"));
+ put("siteAboutTitle",val("about_title"));put("siteAboutText",val("about_text"));
+ put("siteLicenceTitle",val("licence_title"));put("siteLicenceText",val("licence_text"));
+ put("siteStockTitle",val("stock_title"));put("siteStockText",val("stock_text"));
+ put("sitePricingTitle",val("pricing_title"));put("sitePricingText",val("pricing_text"));
+ put("siteContactTitle",val("contact_title"));put("siteContactText",val("contact_text"));put("siteFooter",val("footer_text"));
+ if(c.primary_color)document.documentElement.style.setProperty("--green",c.primary_color);
+ if(c.deep_color)document.documentElement.style.setProperty("--deep",c.deep_color);
+ const hero=document.querySelector(".hero-photo");if(hero&&c.hero_image)hero.style.backgroundImage=`linear-gradient(90deg,#e7f9f2 0%,transparent 35%),url("${c.hero_image.replace(/["\\]/g,"")} ")`;
+ const promo=document.querySelector(".promo-card img");if(promo&&c.promo_image)promo.src=c.promo_image;
+ const setVisible=(id,show)=>{const el=$(id);if(el)el.style.display=show===false?"none":"";};
+ setVisible("about",c.show_about);setVisible("licence",c.show_licence);setVisible("stock",c.show_stock);setVisible("pricing",c.show_pricing);setVisible("contact",c.show_contact);
+ if(c.seo_title)document.title=c.seo_title;
+ if(c.seo_description){let m=document.querySelector('meta[name="description"]');if(!m){m=document.createElement("meta");m.name="description";document.head.appendChild(m);}m.content=c.seo_description;}
+ if(c.favicon_url){let f=document.querySelector('link[rel="icon"]');if(!f){f=document.createElement("link");f.rel="icon";document.head.appendChild(f);}f.href=c.favicon_url;}
+}
+async function loadSiteContent(){
+ const {data,error}=await sb.from("shree_site_content").select("content").eq("id",1).maybeSingle();
+ if(error)throw error;
+ const c={...cmsDefaults,...(data?.content||{})};applyCms(c);setCmsForm(c);
+}
+$("siteContentForm").addEventListener("submit",async e=>{
+ e.preventDefault();msg("cmsMessage","Publishing website changes…");
+ const content=getCmsForm();
+ const {error}=await sb.from("shree_site_content").upsert({id:1,content,updated_at:new Date().toISOString()});
+ if(error){msg("cmsMessage",error.message,"error");return;}
+ applyCms(content);msg("cmsMessage","Website changes saved and published successfully.","ok");
+});
+$("cmsReset").addEventListener("click",()=>setCmsForm(cmsDefaults));
+
 async function loadMedicines(){
  const {data,error}=await sb.from("shree_medicines").select("*").order("name");
  if(error) throw error;
@@ -844,6 +969,7 @@ async function loadPublicMedicines(){
  if(rows.length){medicines.splice(0,medicines.length,...rows);render();}
 }
 loadPublicMedicines();
+loadSiteContent().catch(err=>console.warn("Website content could not be loaded",err));
 sb.auth.getSession().then(async({data})=>{
  if(data.session){try{await checkAdmin(data.session.user);loginCard.style.display="none";dashboard.style.display="block";$("adminSignedInAs").textContent="Signed in: "+data.session.user.email;await refreshAll();}catch(_){await sb.auth.signOut();}}
 });
